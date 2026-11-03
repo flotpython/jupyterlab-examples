@@ -3,3 +3,6 @@ _build/
 __pycache__/
 .macnb/
 node_modules/
+
+# MyST build outputs
+_build
