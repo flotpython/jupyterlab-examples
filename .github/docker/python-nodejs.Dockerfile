@@ -10,6 +10,13 @@ RUN true \
 && rm -rf /var/lib/apt/lists/* \
 && true
 
+# Ubuntu's npm package is stuck at 9.2.0, but mystmd >= 1.13 requires npm >= 10
+# this installs into /usr/local/bin, which comes first in PATH
+RUN true \
+&& npm install -g npm@11 \
+&& npm cache clean --force \
+&& true
+
 
 # Explicitly set UID/GID to 1001 to match GitHub Runner
 # this means the github-actions user in the host must have this uid/gid as well
