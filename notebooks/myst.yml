@@ -36,11 +36,11 @@ project:
     # - data
 
 site:
-  # OK
   # template: book-theme
-  # OK
   # template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.3.1/book-theme.zip
-  # OK - our own brew
+  # locally built
+  # template: /Users/tparment/git/myst-theme/.deploy/book
+  # deployed
   template: https://github.com/flotpython/myst-theme/releases/download/custom/book-theme.zip
 
   # used in the tab name
