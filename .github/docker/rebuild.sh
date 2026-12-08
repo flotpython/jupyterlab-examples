@@ -17,14 +17,14 @@ REGISTRY=images.theblueprintfactory.org
 function build-python-nodejs {
   docker buildx build $OPTS \
     -f python-nodejs.Dockerfile \
-    -t ${REGISTRY}/python-nodejs:latest \
+    -t ${REGISTRY}/mystmd/python-nodejs:latest \
     --push .
 }
 
 function build-python-nodejs-rust {
   docker buildx build $OPTS \
     -f python-nodejs-rust.Dockerfile \
-    -t ${REGISTRY}/python-nodejs-rust:latest \
+    -t ${REGISTRY}/mystmd/python-nodejs-rust:latest \
     --push .
 }
 
