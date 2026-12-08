@@ -1,4 +1,4 @@
-FROM dockerhub.pl.sophia.inria.fr/python-nodejs:latest
+FROM images.theblueprintfactory.org/mystmd/python-nodejs:latest
 
 USER root
 

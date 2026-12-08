@@ -12,17 +12,19 @@ esac
 
 # build & tag & push all at the same time
 
+REGISTRY=images.theblueprintfactory.org
+
 function build-python-nodejs {
   docker buildx build $OPTS \
     -f python-nodejs.Dockerfile \
-    -t dockerhub.pl.sophia.inria.fr/python-nodejs:latest \
+    -t ${REGISTRY}/python-nodejs:latest \
     --push .
 }
 
 function build-python-nodejs-rust {
   docker buildx build $OPTS \
     -f python-nodejs-rust.Dockerfile \
-    -t dockerhub.pl.sophia.inria.fr/python-nodejs-rust:latest \
+    -t ${REGISTRY}/python-nodejs-rust:latest \
     --push .
 }
 
