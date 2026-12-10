@@ -1,12 +1,13 @@
 # self-hosted runner setup
 
-## dockerhub
+## docker registry
 
-our image is at
+our images are at
 
-`dockerhub.pl.sophia.inria.fr/python-nodejs:latest`
+- `images.theblueprintfactory.org/mystmd/python-nodejs:latest`
+- `images.theblueprintfactory.org/mystmd/python-nodejs-rust:latest`
 
-### publish the image
+### publish the images
 
 ```
 # as boxtops@root
@@ -17,13 +18,14 @@ git clone https://github.com/flotpython/jupyterlab-examples
 
 cd ~/jupyterlab-examples/.github/docker
 
-# will build & push the image to dockerhub.pl.sophia.inria.fr
-# the docker login as admin has been made once and for good as the root user there
+# will build & push the images to images.theblueprintfactory.org
+# this requires a `docker login images.theblueprintfactory.org`,
+# done once and for good as the root user there
 ./rebuild.sh
 
-# check available tags
-curl -u admin:$password https://dockerhub.pl.sophia.inria.fr/v2/_catalog
-curl -u admin:$password https://dockerhub.pl.sophia.inria.fr/v2/python-nodejs/tags/list
+# check available tags (reading requires no password)
+curl https://images.theblueprintfactory.org/v2/_catalog
+curl https://images.theblueprintfactory.org/v2/mystmd/python-nodejs/tags/list
 ```
 
 ## general comments
@@ -58,22 +60,21 @@ curl -u admin:$password https://dockerhub.pl.sophia.inria.fr/v2/python-nodejs/ta
 - the GH action that sets up the container insists on doing a `docker pull`
   first, there does not seem to be a way to skip that
 - hence the need to push the image to a publicly available docker registry
-- we have setup dockerhub on `dockerhub.pl.sophia.inria.fr` for that purpose  
-  it is requires login for publication but is configured to allow anonymous
-  pulls
+- we use the registry at `images.theblueprintfactory.org` for that purpose,
+  in the `mystmd/` namespace; it allows anonymous pulls
 
-### the image
+### the images
 
 - this is expected to be run on boxtops  
   does not really matter much, but it does require the `docker login` step
-- is published as `dockerhub.pl.sophia.inria.fr/python-nodejs:latest`
+- `python-nodejs-rust` is built on top of `python-nodejs`
 - rebuild with
   ```bash
   cd  ~/jupyterlab-examples/.github/docker
   git pull
   ./rebuild.sh
   ```
-- this uses `Dockerfile.python-nodejs`
+- this uses `python-nodejs.Dockerfile` and `python-nodejs-rust.Dockerfile`
 - note that the user `github-actions` is created with uid/gid 1001 (see also
   below)
 
@@ -93,6 +94,8 @@ curl -u admin:$password https://dockerhub.pl.sophia.inria.fr/v2/python-nodejs/ta
 
 ```bash
 dnf install -y docker-cli
+# the runner needs this on fedora 45
+dnf install -y openssl3-libs
 systemctl enable --now docker
 ```
 
@@ -171,7 +174,7 @@ cd github-actions-runner-${ORGA}
 
 ```bash
 # if needed
-cp ~/jupyterlab-examples/.github/scripts/github-actions-runner@.service /etc/systemd/system/github-actions-runner@.service
+cp ~/jupyterlab-examples/.github/docker/github-actions-runner@.service /etc/systemd/system/github-actions-runner@.service
 systemctl daemon-reload
 
 ORGA=ue22-p25
